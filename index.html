@@ -1445,17 +1445,33 @@
       const ringExt = dist(16, 0) > dist(14, 0) * 1.12;
       const pinkyExt = dist(20, 0) > dist(18, 0) * 1.12;
 
+      // 엄지가 손바닥(검지/중지 뿌리)에서 떨어져 펴져 있는지 정밀 판단
+      const thumbOut = dist(4, 5) / palm > 0.58 && dist(4, 9) / palm > 0.72;
+      // 검지 방향 (5번 관절 -> 8번 끝)
+      const idxDx = Math.abs(landmarks[8].x - landmarks[5].x);
+      const idxDy = landmarks[5].y - landmarks[8].y; // 위쪽을 향하면 양수
+      const indexPointingUp = idxDy > palm * 0.55 && idxDy > idxDx * 1.15;
+      const indexPointingSide = idxDx > Math.abs(idxDy) * 0.9;
+
       // OK: 엄지 끝(4)과 검지 끝(8)이 가깝고 나머지 손가락이 펴짐
       if (dist(4, 8) / palm < 0.34 && middleExt && ringExt) {
         return "OK";
       }
-      // 총(Gun): 검지·엄지 펴짐, 중지·약지·소지 접힘
-      if (indexExt && !middleExt && !ringExt && !pinkyExt && dist(4, 2) / palm > 0.35) {
-        return "Gun";
-      }
       // 락(Rock): 검지·소지 펴짐, 중지·약지 접힘
       if (indexExt && !middleExt && !ringExt && pinkyExt) {
         return "Rock";
+      }
+      // 검지 위(☝️) vs 총(👉) 분리
+      if (indexExt && !middleExt && !ringExt && !pinkyExt) {
+        // 엄지가 확실히 펴져 있거나 검지가 옆쪽을 향하면 총(👉)
+        if (thumbOut || indexPointingSide) {
+          return "Gun";
+        }
+        // 엄지가 접혀 있고 검지가 위쪽을 향하면 검지 위(☝️)
+        if (indexPointingUp || mpCategory === "Pointing_Up") {
+          return "Pointing_Up";
+        }
+        return "Gun";
       }
 
       // 사랑해(ILoveYou)는 요청에 따라 제외하고 기본 제스처만 통과
