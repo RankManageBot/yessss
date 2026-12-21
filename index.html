@@ -56,22 +56,13 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 8px;
       font-weight: 700;
       font-size: 0.95rem;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-dot {
@@ -341,9 +332,30 @@
       background: var(--surface);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       z-index: 25;
       flex-shrink: 0;
+    }
+
+    .draw-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .draw-color-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .draw-color-btn.active {
+      border-color: #fff;
+      transform: scale(1.2);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
     }
 
     .nav-btn {
@@ -442,55 +454,7 @@
       overflow-y: auto;
     }
     .game-controls.visible { display: flex; }
-    .fitting-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .fitting-row::-webkit-scrollbar { display: none; }
-    .fitting-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      flex-shrink: 0;
-      width: 34px;
-    }
-    .fit-chip {
-      background: var(--surface-2);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.15s;
-    }
-    .fit-chip.active {
-      background: var(--accent);
-      color: #0b0f19;
-      border-color: var(--accent);
-      box-shadow: 0 0 10px var(--accent-glow);
-    }
-    .color-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s;
-    }
-    .color-dot.active {
-      border-color: #fff;
-      transform: scale(1.18);
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
-    }
+
     body.game-mode nav.bottom-nav {
       display: none;
     }
@@ -678,7 +642,7 @@
       <div class="segmented" role="group" aria-label="엣지 단계">
         <button type="button" data-stage="gray">그레이</button>
         <button type="button" data-stage="blur">블러</button>
-        <button type="button" class="active" type="button" data-stage="sobel">소벨</button>
+        <button class="active" type="button" data-stage="sobel">소벨</button>
       </div>
       <div class="slider-row">
         <label for="blurRange">블러 강도</label>
@@ -697,9 +661,11 @@
       <div class="slider-row">
         <label for="togglePersonBtn">사람 숨김</label>
         <button id="togglePersonBtn" class="icon-btn" type="button" style="border-color: var(--accent); color: var(--accent);">ON</button>
+        <label for="toggle3DBoxBtn" style="margin-left:auto; width:auto;">3D 박스</label>
+        <button id="toggle3DBoxBtn" class="icon-btn" type="button" style="border-color: var(--accent); color: var(--accent);">ON</button>
       </div>
       <p class="hint-text">
-        실시간 사물 검출(EfficientDet-Lite0) · 사람/손 박스 숨김 토글 가능
+        실시간 사물 검출(EfficientDet-Lite0) · 원근감 있는 3D 와이어프레임 박스 지원
       </p>
     </div>
 
@@ -721,7 +687,44 @@
     <div id="gestureControls" class="controls-panel">
       <p class="hint-text">
         기본 7종: <strong>✊주먹 ✋손바닥 ☝️검지위 👍엄지위 👎엄지아래 ✌️브이 🤟사랑해</strong><br />
-        확장 인식: <strong>👌OK 🤘락(메탈) 3️⃣세개 4️⃣네개 🫰손가락하트 👉총</strong>
+        확장 인식: <strong>👌OK 🤘락(메탈) 3️⃣세개 4️⃣네개 👉총</strong>
+      </p>
+    </div>
+
+    <!-- 에어 드로잉 컨트롤 패널 -->
+    <div id="drawControls" class="controls-panel">
+      <div class="draw-color-row">
+        <button class="draw-color-btn active" type="button" data-color="#38bdf8" style="background:#38bdf8;" aria-label="시안"></button>
+        <button class="draw-color-btn" type="button" data-color="#f472b6" style="background:#f472b6;" aria-label="핑크"></button>
+        <button class="draw-color-btn" type="button" data-color="#4ade80" style="background:#4ade80;" aria-label="라임"></button>
+        <button class="draw-color-btn" type="button" data-color="#facc15" style="background:#facc15;" aria-label="옐로우"></button>
+        <button class="draw-color-btn" type="button" data-color="#a78bfa" style="background:#a78bfa;" aria-label="퍼플"></button>
+        <button class="draw-color-btn" type="button" data-color="#ffffff" style="background:#ffffff;" aria-label="화이트"></button>
+        <button id="drawModeBtn" class="icon-btn" type="button" style="border-color: var(--accent); color: var(--accent);">👌 집게손</button>
+        <button id="draw3DBtn" class="icon-btn" type="button" style="border-color: var(--accent); color: var(--accent);">🧊 3D펜</button>
+        <button id="undoDrawBtn" class="icon-btn" type="button">↩️</button>
+        <button id="clearDrawBtn" class="icon-btn" type="button">🗑️</button>
+        <button id="saveDrawBtn" class="icon-btn" type="button" style="border-color: var(--accent); color: var(--accent);">💾</button>
+      </div>
+      <div class="slider-row">
+        <label for="drawSizeRange">펜 굵기</label>
+        <input id="drawSizeRange" type="range" min="3" max="18" step="1" value="6" />
+        <span id="drawSizeVal" class="val">6</span>
+      </div>
+      <p id="drawHintText" class="hint-text">
+        <strong>👌엄지+검지</strong>를 살짝 붙이면 그리기 · 떼면 펜 들기 (☝️검지 모드로 전환 가능)
+      </p>
+    </div>
+
+    <!-- 버블 팝 컨트롤 패널 -->
+    <div id="bubbleControls" class="controls-panel">
+      <div class="slider-row" style="justify-content:center;">
+        <span style="font-weight:700; color:var(--accent);">점수: <span id="bubbleScore">0</span></span>
+        <span style="font-weight:700; color:var(--warn);">터뜨린 수: <span id="bubbleCount">0</span></span>
+        <button id="resetBubbleBtn" class="icon-btn" type="button">🔄 리셋</button>
+      </div>
+      <p class="hint-text">
+        떠오르는 비눗방울을 <strong>손가락 끝(검지)</strong>으로 톡톡 터뜨려 보세요!
       </p>
     </div>
 
@@ -741,7 +744,7 @@
     </div>
   </main>
 
-  <!-- 하단 4개 탭 내비게이션 -->
+  <!-- 하단 7개 탭 내비게이션 -->
   <nav class="bottom-nav" aria-label="기능 선택">
     <button class="nav-btn active" type="button" data-tab="edge">
       <span class="icon">〰️</span>
@@ -749,7 +752,7 @@
     </button>
     <button class="nav-btn" type="button" data-tab="face">
       <span class="icon">🙈</span>
-      <span>얼굴 모자이크</span>
+      <span>모자이크</span>
     </button>
     <button class="nav-btn" type="button" data-tab="pose">
       <span class="icon">🏃</span>
@@ -759,15 +762,21 @@
       <span class="icon">✋</span>
       <span>제스처</span>
     </button>
+    <button class="nav-btn" type="button" data-tab="draw">
+      <span class="icon">🎨</span>
+      <span>그림판</span>
+    </button>
+    <button class="nav-btn" type="button" data-tab="bubble">
+      <span class="icon">🫧</span>
+      <span>버블팝</span>
+    </button>
     <button class="nav-btn" type="button" data-tab="object">
       <span class="icon">📦</span>
-      <span>사물</span>
+      <span>사물3D</span>
     </button>
   </nav>
 
   <script type="module">
-    // MediaPipe(TFLite)가 정상 INFO 로그를 console.error로 출력해
-    // 오류로 오인되는 것을 방지
     const _origConsoleError = console.error;
     console.error = (...args) => {
       const msg = String(args[0] ?? "");
@@ -778,9 +787,6 @@
       _origConsoleError.apply(console, args);
     };
 
-    // =========================================================
-    // 1. 상수 및 설정 (MediaPipe 0.10.14 CDN 경로)
-    // =========================================================
     const VISION_BUNDLE_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
     const WASM_BASE_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
 
@@ -791,7 +797,6 @@
       object: "https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float16/1/efficientdet_lite0.tflite"
     };
 
-    // Pose 33개 관절 연결선 정의 (MediaPipe 표준)
     const POSE_CONNECTIONS = [
       [0,1],[1,2],[2,3],[3,7],[0,4],[4,5],[5,6],[6,8],[9,10],
       [11,12],[11,13],[13,15],[15,17],[15,19],[15,21],[17,19],
@@ -800,7 +805,6 @@
       [27,29],[28,30],[29,31],[30,32],[27,31],[28,32]
     ];
 
-    // Hand 21개 관절 연결선 정의
     const HAND_CONNECTIONS = [
       [0,1],[1,2],[2,3],[3,4],
       [0,5],[5,6],[6,7],[7,8],
@@ -818,12 +822,14 @@
       Thumb_Down: "엄지 아래 👎",
       Thumb_Up: "엄지 위 👍",
       Victory: "브이 ✌️",
-      ILoveYou: "사랑해 🤟"
+      ILoveYou: "사랑해 🤟",
+      OK: "OK 👌",
+      Rock: "락 🤘",
+      Three: "세 개 3️⃣",
+      Four: "네 개 4️⃣",
+      Gun: "총 👉"
     };
 
-    // =========================================================
-    // 2. DOM 요소 참조
-    // =========================================================
     const video = document.getElementById("video");
     const canvas = document.getElementById("outputCanvas");
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -843,11 +849,28 @@
 
     const objectControls = document.getElementById("objectControls");
     const togglePersonBtn = document.getElementById("togglePersonBtn");
-    let hidePerson = true; // 기본값: 사람(손) 숨기기
+    const toggle3DBoxBtn = document.getElementById("toggle3DBoxBtn");
+    let hidePerson = true;
+    let use3DBox = true;
 
     const faceControls = document.getElementById("faceControls");
     const poseControls = document.getElementById("poseControls");
     const gestureControls = document.getElementById("gestureControls");
+    const drawControls = document.getElementById("drawControls");
+    const drawModeBtn = document.getElementById("drawModeBtn");
+    const draw3DBtn = document.getElementById("draw3DBtn");
+    const undoDrawBtn = document.getElementById("undoDrawBtn");
+    const clearDrawBtn = document.getElementById("clearDrawBtn");
+    const saveDrawBtn = document.getElementById("saveDrawBtn");
+    const drawSizeRange = document.getElementById("drawSizeRange");
+    const drawSizeVal = document.getElementById("drawSizeVal");
+    const drawHintText = document.getElementById("drawHintText");
+    const drawColorButtons = Array.from(document.querySelectorAll(".draw-color-btn"));
+
+    const bubbleControls = document.getElementById("bubbleControls");
+    const bubbleScoreEl = document.getElementById("bubbleScore");
+    const bubbleCountEl = document.getElementById("bubbleCount");
+    const resetBubbleBtn = document.getElementById("resetBubbleBtn");
 
     const errorOverlay = document.getElementById("errorOverlay");
     const errorTitle = document.getElementById("errorTitle");
@@ -861,7 +884,6 @@
     const navButtons = Array.from(document.querySelectorAll(".nav-btn"));
     const stageButtons = Array.from(document.querySelectorAll("#edgeControls .segmented button"));
 
-    // 리듬게임 DOM 요소
     const labModeBtn = document.getElementById("labModeBtn");
     const gameModeBtn = document.getElementById("gameModeBtn");
     const gameHud = document.getElementById("gameHud");
@@ -879,21 +901,36 @@
     const startGameBtn = document.getElementById("startGameBtn");
     const speedGameBtn = document.getElementById("speedGameBtn");
     const soundGameBtn = document.getElementById("soundGameBtn");
-    // 3. 애플리케이션 상태
-    // =========================================================
-    let appMode = "lab"; // "lab" | "game"
-    let currentTab = "edge"; // "edge" | "face" | "pose" | "gesture" | "object"
-    let edgeStage = "sobel"; // "gray" | "blur" | "sobel"
-    let facingMode = "user"; // "user" | "environment"
+
+    let appMode = "lab";
+    let currentTab = "edge";
+    let edgeStage = "sobel";
+    let facingMode = "user";
     let stream = null;
 
-    // 제스처 안정화 버퍼 (손 인덱스별 최근 5프레임)
     const gestureHistory = [[], []];
-    // 오프스크린 캔버스 (엣지 검출 240px 처리 & 얼굴 모자이크 픽셀화)
     const procCanvas = document.createElement("canvas");
     const procCtx = procCanvas.getContext("2d", { willReadFrequently: true });
     const mosaicCanvas = document.createElement("canvas");
     const mosaicCtx = mosaicCanvas.getContext("2d");
+
+    // 에어 드로잉(손가락 그림판) 전용 오프스크린 레이어
+    const drawCanvas = document.createElement("canvas");
+    const drawCtx = drawCanvas.getContext("2d");
+    let drawColor = "#38bdf8";
+    let drawSize = 6;
+    let drawMode = "pinch"; // "pinch" | "index"
+    let draw3DMode = true; // 3D 네온 튜브 + 벽면 원근 그리드
+    let lastDrawPoint = null;
+    let drawUndoStack = [];
+    let isStrokeActive = false;
+
+    // 버블 팝 미니게임 상태
+    let bubbles = [];
+    let bubbleParticles = [];
+    let bubbleScore = 0;
+    let bubbleCount = 0;
+    let lastBubbleSpawn = 0;
 
     let rafId = null;
     let isRunning = false;
@@ -902,7 +939,6 @@
     let frameCount = 0;
     let lastFpsTime = performance.now();
 
-    // MediaPipe 모듈 및 모델 관리 상태
     let visionModule = null;
     let visionFileset = null;
     let activeModel = null;
@@ -910,7 +946,6 @@
     let activeDelegate = "JS";
     let loadToken = 0;
 
-    // 손포즈 리듬게임 상태 (손가락하트/사랑해 제외)
     const RHYTHM_POOL = [
       { key: "Closed_Fist", label: "주먹", emoji: "✊" },
       { key: "Open_Palm", label: "손바닥", emoji: "✋" },
@@ -926,7 +961,7 @@
     let gameScore = 0;
     let gameCombo = 0;
     let gameTimeLeft = 45;
-    let gameSpeedLevel = 1; // 0: 느림, 1: 보통, 2: 극한
+    let gameSpeedLevel = 1;
     let soundEnabled = true;
     let queueItems = [];
     let cueDeadline = 0;
@@ -993,9 +1028,6 @@
       } catch (_) {}
     }
 
-    // =========================================================
-    // 4. 카메라 제어 (전/후면 전환 및 기기별 폴백)
-    // =========================================================
     function stopCamera() {
       if (stream) {
         stream.getTracks().forEach((track) => {
@@ -1081,7 +1113,6 @@
       const ranked = rankVideoDevices(devices, facingMode);
       const candidates = [];
 
-      // 1순위: 현재 사용 중이 아닌 랭크된 카메라 deviceId
       for (const dev of ranked) {
         if (dev.deviceId && dev.deviceId !== prevDeviceId) {
           candidates.push({
@@ -1091,13 +1122,11 @@
         }
       }
 
-      // 2순위: facingMode exact
       candidates.push({
         label: `facingMode(exact): ${facingMode}`,
         constraints: { video: { facingMode: { exact: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }
       });
 
-      // 3순위: 랭크된 전체 deviceId
       for (const dev of ranked) {
         if (dev.deviceId) {
           candidates.push({
@@ -1107,7 +1136,6 @@
         }
       }
 
-      // 4순위: facingMode ideal
       candidates.push({
         label: `facingMode(ideal): ${facingMode}`,
         constraints: { video: { facingMode: { ideal: facingMode } }, audio: false }
@@ -1154,15 +1182,15 @@
       throw error;
     }
 
-    // =========================================================
-    // 5. MediaPipe 비전 모델 로딩 및 탭 전환
-    // =========================================================
     async function ensureVision(tab) {
       if (tab === "edge") {
         activeDelegate = "JS";
         delegateBadge.textContent = "JS";
         return null;
       }
+
+      // 에어 드로잉(draw) 및 버블팝(bubble)은 gesture 모델을 그대로 재사용
+      const modelTab = (tab === "draw" || tab === "bubble") ? "gesture" : tab;
 
       if (!visionModule) {
         visionModule = await import(VISION_BUNDLE_URL);
@@ -1171,7 +1199,7 @@
         visionFileset = await visionModule.FilesetResolver.forVisionTasks(WASM_BASE_URL);
       }
 
-      if (activeModel && activeModelType === tab) {
+      if (activeModel && activeModelType === modelTab) {
         return activeModel;
       }
 
@@ -1187,13 +1215,13 @@
       for (const delegate of delegates) {
         try {
           let model = null;
-          if (tab === "face") {
+          if (modelTab === "face") {
             model = await visionModule.FaceDetector.createFromOptions(visionFileset, {
               baseOptions: { modelAssetPath: MODEL_URLS.face, delegate },
               runningMode: "VIDEO",
               minDetectionConfidence: 0.5
             });
-          } else if (tab === "pose") {
+          } else if (modelTab === "pose") {
             model = await visionModule.PoseLandmarker.createFromOptions(visionFileset, {
               baseOptions: { modelAssetPath: MODEL_URLS.pose, delegate },
               runningMode: "VIDEO",
@@ -1201,7 +1229,7 @@
               minPoseDetectionConfidence: 0.5,
               minTrackingConfidence: 0.5
             });
-          } else if (tab === "gesture") {
+          } else if (modelTab === "gesture") {
             model = await visionModule.GestureRecognizer.createFromOptions(visionFileset, {
               baseOptions: { modelAssetPath: MODEL_URLS.gesture, delegate },
               runningMode: "VIDEO",
@@ -1209,7 +1237,7 @@
               minHandDetectionConfidence: 0.5,
               minTrackingConfidence: 0.5
             });
-          } else if (tab === "object") {
+          } else if (modelTab === "object") {
             model = await visionModule.ObjectDetector.createFromOptions(visionFileset, {
               baseOptions: { modelAssetPath: MODEL_URLS.object, delegate },
               runningMode: "VIDEO",
@@ -1219,7 +1247,7 @@
           }
 
           activeModel = model;
-          activeModelType = tab;
+          activeModelType = modelTab;
           activeDelegate = delegate;
           delegateBadge.textContent = delegate;
           return model;
@@ -1237,6 +1265,8 @@
       faceControls.classList.toggle("visible", isLab && currentTab === "face");
       poseControls.classList.toggle("visible", isLab && currentTab === "pose");
       gestureControls.classList.toggle("visible", isLab && currentTab === "gesture");
+      drawControls.classList.toggle("visible", isLab && currentTab === "draw");
+      bubbleControls.classList.toggle("visible", isLab && currentTab === "bubble");
       objectControls.classList.toggle("visible", isLab && currentTab === "object");
 
       gameHud.classList.toggle("visible", !isLab);
@@ -1251,7 +1281,9 @@
         face: "2. 얼굴 모자이크",
         pose: "3. 포즈 추정",
         gesture: "4. 제스처 인식",
-        object: "5. 사물 인식"
+        draw: "5. 에어 그림판",
+        bubble: "6. 버블 팝",
+        object: "7. 사물 3D 인식"
       };
       modeInfo.textContent = appMode === "game"
         ? `🎵 손포즈 리듬게임 (${camLabel})`
@@ -1304,9 +1336,6 @@
       }
     }
 
-    // =========================================================
-    // 6. 손포즈 리듬게임 로직 (손가락하트/사랑해 제외)
-    // =========================================================
     function pickRandomGesture(excludeKey = "") {
       const candidates = RHYTHM_POOL.filter((item) => item.key !== excludeKey);
       return candidates[Math.floor(Math.random() * candidates.length)];
@@ -1401,9 +1430,6 @@
       renderQueue();
     }
 
-    // =========================================================
-    // 7. 제스처 판별 및 캔버스 드로잉
-    // =========================================================
     function drawVideoFrame() {
       if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
         canvas.width = video.videoWidth;
@@ -1435,53 +1461,80 @@
       ctx.restore();
     }
 
+    // ✅ 수정된 커스텀 제스처 판별 로직
     function classifyCustomGesture(landmarks, mpCategory) {
       if (!landmarks || landmarks.length < 21) return "None";
       const dist = (a, b) => Math.hypot(landmarks[a].x - landmarks[b].x, landmarks[a].y - landmarks[b].y);
       const palm = Math.max(0.05, dist(0, 9));
 
+      // 각 손가락 펼침 여부
       const indexExt = dist(8, 0) > dist(6, 0) * 1.12;
       const middleExt = dist(12, 0) > dist(10, 0) * 1.12;
       const ringExt = dist(16, 0) > dist(14, 0) * 1.12;
       const pinkyExt = dist(20, 0) > dist(18, 0) * 1.12;
+      // 엄지 펼침 여부: 새끼손가락 뿌리(17) 기준으로 엄지 끝(4)이 마디(3)보다 충분히 멀어야 펼침으로 판단
+      const thumbExt = dist(4, 17) > dist(3, 17) * 1.15;
+      const thumbIndexDist = dist(4, 8) / palm;
 
-      // 엄지가 손바닥(검지/중지 뿌리)에서 떨어져 펴져 있는지 정밀 판단
-      const thumbOut = dist(4, 5) / palm > 0.58 && dist(4, 9) / palm > 0.72;
-      // 검지 방향 (5번 관절 -> 8번 끝)
-      const idxDx = Math.abs(landmarks[8].x - landmarks[5].x);
-      const idxDy = landmarks[5].y - landmarks[8].y; // 위쪽을 향하면 양수
-      const indexPointingUp = idxDy > palm * 0.55 && idxDy > idxDx * 1.15;
-      const indexPointingSide = idxDx > Math.abs(idxDy) * 0.9;
-
-      // OK: 엄지 끝(4)과 검지 끝(8)이 가깝고 나머지 손가락이 펴짐
-      if (dist(4, 8) / palm < 0.34 && middleExt && ringExt) {
+      // 1. OK: 엄지 끝과 검지 끝이 맞닿고 중지·약지가 펴짐
+      if (thumbIndexDist < 0.38 && middleExt && ringExt) {
         return "OK";
       }
-      // 락(Rock): 검지·소지 펴짐, 중지·약지 접힘
+
+      // 2. 락(Rock) & 사랑해(ILoveYou): 검지·소지 펼침, 중지·약지 접힘
       if (indexExt && !middleExt && !ringExt && pinkyExt) {
+        if (appMode === "lab" && (thumbExt || mpCategory === "ILoveYou")) {
+          return "ILoveYou";
+        }
         return "Rock";
       }
-      // 검지 위(☝️) vs 총(👉) 분리
-      if (indexExt && !middleExt && !ringExt && !pinkyExt) {
-        // 엄지가 확실히 펴져 있거나 검지가 옆쪽을 향하면 총(👉)
-        if (thumbOut || indexPointingSide) {
-          return "Gun";
+
+      // 3. 네 개(Four) vs 손바닥(Open_Palm):
+      // 엄지가 안쪽으로 확실히 접혔고 MediaPipe도 Open_Palm이 아닐 때만 Four로 인식
+      if (indexExt && middleExt && ringExt && pinkyExt) {
+        const thumbTucked = dist(4, 17) < dist(3, 17) * 1.06;
+        if (thumbTucked && mpCategory !== "Open_Palm") {
+          return "Four";
         }
-        // 엄지가 접혀 있고 검지가 위쪽을 향하면 검지 위(☝️)
-        if (indexPointingUp || mpCategory === "Pointing_Up") {
-          return "Pointing_Up";
-        }
-        return "Gun";
+        return "Open_Palm";
       }
 
-      // 사랑해(ILoveYou)는 요청에 따라 제외하고 기본 제스처만 통과
-      if (mpCategory && mpCategory !== "ILoveYou" && mpCategory !== "None") {
+      // 4. 세 개(Three): 검지·중지·약지 펼침, 소지 접힘
+      if (indexExt && middleExt && ringExt && !pinkyExt) {
+        return "Three";
+      }
+
+      // 5. 검지 하나만 펴지고 중지·약지·소지가 접힌 경우: 세로/가로 총(Gun) vs 검지 위(Pointing_Up)
+      if (indexExt && !middleExt && !ringExt && !pinkyExt) {
+        const dx = landmarks[8].x - landmarks[5].x;
+        const dy = landmarks[8].y - landmarks[5].y;
+        const isPointingHorizontal = Math.abs(dx) > Math.abs(dy) * 0.85;
+        const isPointingUp = dy < 0 && Math.abs(dy) > Math.abs(dx) * 1.1;
+
+        // 엄지가 확실히 펴져 있고 엄지-검지 사이가 L자처럼 벌어져 있거나 수평이면 세로여도 총(Gun)
+        if (thumbExt && (isPointingHorizontal || thumbIndexDist > 0.55)) {
+          return "Gun";
+        }
+        if (isPointingUp || mpCategory === "Pointing_Up") {
+          return "Pointing_Up";
+        }
+      }
+
+      // 6. MediaPipe 기본 제스처 사용 (리듬게임 모드에서만 사랑해 제외)
+      if (mpCategory && mpCategory !== "None" && !(appMode === "game" && mpCategory === "ILoveYou")) {
         return mpCategory;
       }
 
+      // 7. 폴백 판별
+      if (mpCategory && mpCategory !== "None" && !(appMode === "game" && mpCategory === "ILoveYou")) {
+        return mpCategory;
+      }
+
+      // 8. 폴백 판별
       const extCount = [indexExt, middleExt, ringExt, pinkyExt].filter(Boolean).length;
       if (extCount === 0) return "Closed_Fist";
-      if (extCount >= 4) return "Open_Palm";
+      if (extCount === 3) return "Three";
+      if (extCount >= 4) return thumbExt ? "Open_Palm" : "Four";
       if (indexExt && middleExt && !ringExt && !pinkyExt) return "Victory";
       if (indexExt && !middleExt && !ringExt && !pinkyExt) return "Pointing_Up";
       return "None";
@@ -1692,16 +1745,18 @@
         const anchor = lm[9] || lm[0];
         const ax = (facingMode === "user" ? 1 - anchor.x : anchor.x) * canvas.width;
         const ay = anchor.y * canvas.height - 24;
-        const labelText = RHYTHM_POOL.find((item) => item.key === stable)?.label
-          ? `${RHYTHM_POOL.find((item) => item.key === stable).emoji} ${RHYTHM_POOL.find((item) => item.key === stable).label}`
+        const poolItem = RHYTHM_POOL.find((item) => item.key === stable);
+        const labelText = poolItem
+          ? `${poolItem.emoji} ${poolItem.label}`
           : (GESTURE_LABELS_KO[stable] || stable);
         drawLabel(labelText, ax, ay);
       }
 
       const activeGesture = detectedLabels[0] || "None";
       const activeObj = RHYTHM_POOL.find((item) => item.key === activeGesture);
+      const labLabel = GESTURE_LABELS_KO[activeGesture] || "-";
       rhythmSub.textContent = `현재 감지: ${activeObj ? `${activeObj.emoji} ${activeObj.label}` : "-"}`;
-      metricPill.textContent = activeObj ? `${activeObj.emoji} ${activeObj.label}` : "손 대기 중";
+      metricPill.textContent = activeObj ? `${activeObj.emoji} ${activeObj.label}` : (activeGesture !== "None" ? labLabel : "손 대기 중");
 
       if (appMode === "game" && gameActive) {
         const dt = Math.max(0, (now - lastGameTick) / 1000);
@@ -1742,6 +1797,9 @@
         return !(hidePerson && cat.toLowerCase() === "person");
       });
 
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+
       for (const det of detections) {
         const box = det.boundingBox;
         if (!box) continue;
@@ -1753,20 +1811,317 @@
         const h = box.height;
 
         ctx.save();
-        ctx.strokeStyle = "#fbbf24";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(x, y, w, h);
+        if (use3DBox) {
+          // 원근 시차를 이용한 의사(Pseudo) 3D 와이어프레임 큐브 계산
+          const depthScale = 0.22;
+          const ox = ((x + w / 2) - cx) * depthScale * 0.45;
+          const oy = ((y + h / 2) - cy) * depthScale * 0.45;
+          const shrink = Math.max(10, Math.min(w, h) * 0.14);
+
+          const bx = x + shrink - ox;
+          const by = y + shrink - oy;
+          const bw = Math.max(8, w - shrink * 2);
+          const bh = Math.max(8, h - shrink * 2);
+
+          // 반투명 면
+          ctx.fillStyle = "rgba(56, 189, 248, 0.10)";
+          ctx.fillRect(x, y, w, h);
+
+          // 뒷면
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(bx, by, bw, bh);
+
+          // 앞면-뒷면 연결 모서리
+          ctx.beginPath();
+          ctx.moveTo(x, y); ctx.lineTo(bx, by);
+          ctx.moveTo(x + w, y); ctx.lineTo(bx + bw, by);
+          ctx.moveTo(x, y + h); ctx.lineTo(bx, by + bh);
+          ctx.moveTo(x + w, y + h); ctx.lineTo(bx + bw, by + bh);
+          ctx.stroke();
+
+          // 앞면
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(x, y, w, h);
+        } else {
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(x, y, w, h);
+        }
         const cat = det.categories?.[0];
         const text = cat ? `${cat.categoryName} ${Math.round(cat.score * 100)}%` : "객체";
-        drawLabel(text, x, y - 28, "rgba(251, 191, 36, 0.9)", "#0b0f19");
+        drawLabel(text, x, y - 28, use3DBox ? "rgba(56, 189, 248, 0.92)" : "rgba(251, 191, 36, 0.9)", "#0b0f19");
         ctx.restore();
       }
-      metricPill.textContent = `사물 ${detections.length}개`;
+      metricPill.textContent = `사물 ${detections.length}개${use3DBox ? " · 3D" : ""}`;
     }
 
-    // =========================================================
-    // 8. 메인 프레임 루프
-    // =========================================================
+    function processDrawTab(now) {
+      drawVideoFrame();
+      if (drawCanvas.width !== canvas.width || drawCanvas.height !== canvas.height) {
+        drawCanvas.width = canvas.width;
+        drawCanvas.height = canvas.height;
+      }
+
+      // 3D 모드일 때 벽면/공간 원근 그리드 가이드 표시
+      if (draw3DMode) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        ctx.lineWidth = 1;
+        const step = Math.max(40, Math.round(canvas.width / 12));
+        for (let gx = 0; gx <= canvas.width; gx += step) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, canvas.height);
+          ctx.stroke();
+        }
+        for (let gy = 0; gy <= canvas.height; gy += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(canvas.width, gy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (!activeModel || activeModelType !== "gesture") {
+        ctx.drawImage(drawCanvas, 0, 0);
+        return;
+      }
+
+      const res = activeModel.recognizeForVideo(video, now);
+      const lm = res?.landmarks?.[0];
+      if (!lm) {
+        lastDrawPoint = null;
+        isStrokeActive = false;
+        ctx.drawImage(drawCanvas, 0, 0);
+        metricPill.textContent = drawMode === "pinch" ? "👌 집게손으로 그려보세요" : "☝️ 검지로 그려보세요";
+        return;
+      }
+
+      const dist = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+      const palm = Math.max(0.05, dist(0, 9));
+
+      let isDrawingPose = false;
+      let rawX = lm[8].x;
+      let rawY = lm[8].y;
+
+      if (drawMode === "pinch") {
+        const pinchRatio = dist(4, 8) / palm;
+        isDrawingPose = pinchRatio < 0.42;
+        rawX = (lm[4].x + lm[8].x) * 0.5;
+        rawY = (lm[4].y + lm[8].y) * 0.5;
+      } else {
+        const indexExt = dist(8, 0) > dist(6, 0) * 1.12;
+        const middleExt = dist(12, 0) > dist(10, 0) * 1.12;
+        const ringExt = dist(16, 0) > dist(14, 0) * 1.12;
+        const pinkyExt = dist(20, 0) > dist(18, 0) * 1.12;
+        isDrawingPose = indexExt && !middleExt && !ringExt && !pinkyExt;
+      }
+
+      const x = (facingMode === "user" ? 1 - rawX : rawX) * canvas.width;
+      const y = rawY * canvas.height;
+
+      // 손 크기(palm)로 카메라와의 거리를 추정해 3D 원근 굵기 계산
+      const depthFactor = draw3DMode ? Math.max(0.55, Math.min(2.2, palm / 0.18)) : 1;
+      const dynamicSize = drawSize * depthFactor;
+
+      if (isDrawingPose) {
+        if (!isStrokeActive) {
+          // 새 획 시작 직전 상태를 되돌리기 스택에 저장
+          if (drawUndoStack.length >= 10) drawUndoStack.shift();
+          drawUndoStack.push(drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height));
+          isStrokeActive = true;
+        }
+        if (lastDrawPoint) {
+          drawCtx.save();
+          drawCtx.lineCap = "round";
+          drawCtx.lineJoin = "round";
+
+          if (draw3DMode) {
+            // 1) 벽면 그림자 (입체감/깊이감)
+            drawCtx.strokeStyle = "rgba(0, 0, 0, 0.45)";
+            drawCtx.lineWidth = dynamicSize + 4;
+            drawCtx.beginPath();
+            drawCtx.moveTo(lastDrawPoint.x + 6, lastDrawPoint.y + 8);
+            drawCtx.lineTo(x + 6, y + 8);
+            drawCtx.stroke();
+
+            // 2) 컬러 네온 발광 몸통
+            drawCtx.strokeStyle = drawColor;
+            drawCtx.lineWidth = dynamicSize;
+            drawCtx.shadowColor = drawColor;
+            drawCtx.shadowBlur = 16;
+            drawCtx.beginPath();
+            drawCtx.moveTo(lastDrawPoint.x, lastDrawPoint.y);
+            drawCtx.lineTo(x, y);
+            drawCtx.stroke();
+
+            // 3) 중심 하이라이트 (둥근 3D 튜브 질감)
+            drawCtx.shadowBlur = 0;
+            drawCtx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+            drawCtx.lineWidth = Math.max(1.5, dynamicSize * 0.3);
+            drawCtx.beginPath();
+            drawCtx.moveTo(lastDrawPoint.x - dynamicSize * 0.12, lastDrawPoint.y - dynamicSize * 0.12);
+            drawCtx.lineTo(x - dynamicSize * 0.12, y - dynamicSize * 0.12);
+            drawCtx.stroke();
+          } else {
+            drawCtx.strokeStyle = drawColor;
+            drawCtx.lineWidth = dynamicSize;
+            drawCtx.shadowColor = drawColor;
+            drawCtx.shadowBlur = 10;
+            drawCtx.beginPath();
+            drawCtx.moveTo(lastDrawPoint.x, lastDrawPoint.y);
+            drawCtx.lineTo(x, y);
+            drawCtx.stroke();
+          }
+          drawCtx.restore();
+        }
+        lastDrawPoint = { x, y };
+        metricPill.textContent = draw3DMode ? "3D 공간 그리기 ✨" : "그리는 중 ✏️";
+      } else {
+        lastDrawPoint = null;
+        isStrokeActive = false;
+        metricPill.textContent = drawMode === "pinch" ? "핀치 뗌 (👌)" : "펜 뗌 (✋/✊)";
+      }
+
+      ctx.drawImage(drawCanvas, 0, 0);
+
+      // 커서 표시
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, isDrawingPose ? dynamicSize * 0.9 + 4 : 9, 0, Math.PI * 2);
+      ctx.strokeStyle = isDrawingPose ? drawColor : "rgba(255,255,255,0.65)";
+      ctx.lineWidth = isDrawingPose ? 3 : 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function processBubbleTab(now) {
+      drawVideoFrame();
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // 버블 주기적 생성
+      if (now - lastBubbleSpawn > 750 && bubbles.length < 14) {
+        lastBubbleSpawn = now;
+        const r = 24 + Math.random() * 26;
+        const hue = Math.floor(Math.random() * 360);
+        bubbles.push({
+          x: r + Math.random() * Math.max(40, w - r * 2),
+          y: h + r,
+          r,
+          vy: 1.8 + Math.random() * 2.2,
+          wobble: Math.random() * Math.PI * 2,
+          hue
+        });
+      }
+
+      // 손가락 끝 좌표 수집 (양손 검지·엄지·중지)
+      const pointers = [];
+      if (activeModel && activeModelType === "gesture") {
+        const res = activeModel.recognizeForVideo(video, now);
+        const hands = res?.landmarks || [];
+        for (const lm of hands) {
+          for (const idx of [4, 8, 12]) {
+            const p = lm[idx];
+            if (!p) continue;
+            pointers.push({
+              x: (facingMode === "user" ? 1 - p.x : p.x) * w,
+              y: p.y * h
+            });
+          }
+        }
+      }
+
+      // 버블 업데이트 및 충돌 검사
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.wobble += 0.05;
+        b.y -= b.vy;
+        b.x += Math.sin(b.wobble) * 0.8;
+
+        let popped = false;
+        for (const pt of pointers) {
+          if (Math.hypot(pt.x - b.x, pt.y - b.y) <= b.r + 14) {
+            popped = true;
+            break;
+          }
+        }
+
+        if (popped) {
+          bubbleCount += 1;
+          bubbleScore += Math.round(b.r >= 38 ? 10 : 20);
+          bubbleScoreEl.textContent = String(bubbleScore);
+          bubbleCountEl.textContent = String(bubbleCount);
+          playTone(520 + (50 - b.r) * 14, 0.08, "sine");
+          for (let k = 0; k < 8; k++) {
+            const ang = (Math.PI * 2 * k) / 8;
+            bubbleParticles.push({
+              x: b.x,
+              y: b.y,
+              vx: Math.cos(ang) * (2 + Math.random() * 2.5),
+              vy: Math.sin(ang) * (2 + Math.random() * 2.5),
+              life: 1,
+              hue: b.hue
+            });
+          }
+          bubbles.splice(i, 1);
+          continue;
+        }
+
+        if (b.y + b.r < -20) {
+          bubbles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        const grad = ctx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.1, b.x, b.y, b.r);
+        grad.addColorStop(0, `hsla(${b.hue}, 90%, 95%, 0.75)`);
+        grad.addColorStop(0.7, `hsla(${b.hue}, 85%, 65%, 0.35)`);
+        grad.addColorStop(1, `hsla(${b.hue}, 90%, 80%, 0.75)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `hsla(${b.hue}, 100%, 92%, 0.8)`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 터짐 파티클
+      for (let i = bubbleParticles.length - 1; i >= 0; i--) {
+        const pt = bubbleParticles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.life -= 0.06;
+        if (pt.life <= 0) {
+          bubbleParticles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.fillStyle = `hsla(${pt.hue}, 95%, 80%, ${pt.life})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4 * pt.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 손가락 끝 커서
+      for (const pt of pointers) {
+        ctx.save();
+        ctx.fillStyle = "rgba(56, 189, 248, 0.85)";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      metricPill.textContent = `버블 ${bubbleCount}개 · ${bubbleScore}점`;
+    }
+
     function loop(now = performance.now()) {
       if (!isRunning || isPaused) return;
 
@@ -1783,6 +2138,10 @@
             processPoseTab(now);
           } else if (currentTab === "gesture") {
             processGestureTab(now);
+          } else if (currentTab === "draw") {
+            processDrawTab(now);
+          } else if (currentTab === "bubble") {
+            processBubbleTab(now);
           } else if (currentTab === "object") {
             processObjectTab(now);
           }
@@ -1812,9 +2171,6 @@
       rafId = requestAnimationFrame(loop);
     }
 
-    // =========================================================
-    // 9. 이벤트 바인딩 및 초기화
-    // =========================================================
     switchCamBtn.addEventListener("click", async () => {
       facingMode = facingMode === "user" ? "environment" : "user";
       gestureHistory[0].length = 0;
@@ -1912,6 +2268,72 @@
       togglePersonBtn.style.color = hidePerson ? "var(--accent)" : "var(--text-muted)";
     });
 
+    toggle3DBoxBtn.addEventListener("click", () => {
+      use3DBox = !use3DBox;
+      toggle3DBoxBtn.textContent = use3DBox ? "ON" : "OFF";
+      toggle3DBoxBtn.style.borderColor = use3DBox ? "var(--accent)" : "rgba(255,255,255,0.1)";
+      toggle3DBoxBtn.style.color = use3DBox ? "var(--accent)" : "var(--text-muted)";
+    });
+
+    drawModeBtn.addEventListener("click", () => {
+      drawMode = drawMode === "pinch" ? "index" : "pinch";
+      lastDrawPoint = null;
+      isStrokeActive = false;
+      drawModeBtn.textContent = drawMode === "pinch" ? "👌 집게손" : "☝️ 검지";
+      drawHintText.innerHTML = drawMode === "pinch"
+        ? "<strong>👌엄지+검지</strong>를 살짝 붙이면 그리기 · 떼면 펜 들기 (☝️검지 모드로 전환 가능)"
+        : "<strong>☝️검지</strong>로 허공에 그리기 · <strong>✊주먹/✋손바닥</strong>으로 펜 떼기";
+    });
+
+    draw3DBtn.addEventListener("click", () => {
+      draw3DMode = !draw3DMode;
+      draw3DBtn.textContent = draw3DMode ? "🧊 3D펜" : "✏️ 2D펜";
+      draw3DBtn.style.borderColor = draw3DMode ? "var(--accent)" : "rgba(255,255,255,0.12)";
+      draw3DBtn.style.color = draw3DMode ? "var(--accent)" : "var(--text-muted)";
+    });
+
+    undoDrawBtn.addEventListener("click", () => {
+      if (drawUndoStack.length > 0) {
+        const prev = drawUndoStack.pop();
+        drawCtx.putImageData(prev, 0, 0);
+      }
+    });
+
+    drawColorButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        drawColor = btn.dataset.color;
+        drawColorButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    drawSizeRange.addEventListener("input", () => {
+      drawSize = Number(drawSizeRange.value);
+      drawSizeVal.textContent = drawSizeRange.value;
+    });
+
+    clearDrawBtn.addEventListener("click", () => {
+      drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+      drawUndoStack.length = 0;
+      lastDrawPoint = null;
+      isStrokeActive = false;
+    });
+
+    resetBubbleBtn.addEventListener("click", () => {
+      bubbles.length = 0;
+      bubbleParticles.length = 0;
+      bubbleScore = 0;
+      bubbleCount = 0;
+      bubbleScoreEl.textContent = "0";
+      bubbleCountEl.textContent = "0";
+    });
+
+    saveDrawBtn.addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = `air-drawing-${Date.now()}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
     retryBtn.addEventListener("click", async () => {
       hideOverlays();
       if (!stream) {
@@ -1922,7 +2344,6 @@
     });
 
     async function initApp() {
-      // file:// 로 직접 연 경우 즉시 감지하여 안내
       if (window.location.protocol === "file:") {
         showError(
           "서버(https)로 열어야 해요",
